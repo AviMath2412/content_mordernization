@@ -7,6 +7,8 @@ interface ModerationResult {
   text: string;
   toxicity_score: number;
   verdict: string;
+  explanation: string;
+  suggestion: string;
   created_at: string;
 }
 
@@ -131,12 +133,29 @@ export default function Home() {
                   className={styles.explainToggle}
                   onClick={() => setShowExplain(!showExplain)}
                 >
-                  {showExplain ? "▼" : "▶"} Explain analysis
+                  {showExplain ? "▼" : "▶"} Analysis Details
                 </button>
                 {showExplain && (
                   <div className={`${styles.explainContent} animate-fadeIn`}>
-                    This content was analyzed across 7 safety dimensions. The primary risk factor
-                    identified was related to toxicity levels exceeding the professional threshold.
+                    <p className={styles.explanationText}>{result.explanation}</p>
+
+                    {result.suggestion && result.suggestion !== result.text && (
+                      <div className={styles.suggestionBox}>
+                        <h4 className={styles.suggestionTitle}>Modernized Alternative</h4>
+                        <p className={styles.suggestionText}>{result.suggestion}</p>
+                        <button
+                          className={styles.applyBtn}
+                          onClick={() => {
+                            if (editorRef.current) {
+                              editorRef.current.innerText = result.suggestion;
+                              handleModerate();
+                            }
+                          }}
+                        >
+                          Apply & Re-analyze
+                        </button>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

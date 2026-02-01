@@ -226,9 +226,60 @@
     line-height: 1.6;
     color: var(--text-muted);
     background: rgba(0, 0, 0, 0.2);
-    padding: 1rem;
+    padding: 1.25rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--primary);
+}
+
+.explanationText {
+    margin-bottom: 1.5rem;
+    color: var(--foreground);
+}
+
+.suggestionBox {
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-top: 1rem;
+}
+
+.suggestionTitle {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+}
+
+.suggestionText {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--foreground);
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+
+.applyBtn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
     border-radius: 6px;
-    border-left: 3px solid var(--border);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.applyBtn:hover {
+    background: var(--primary-hover);
+    transform: scale(1.02);
+}
+
+.applyBtn:active {
+    transform: scale(0.98);
 }
 
 /* History */

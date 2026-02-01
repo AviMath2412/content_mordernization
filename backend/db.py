@@ -19,9 +19,18 @@ def init_db():
         text TEXT NOT NULL,
         toxicity_score FLOAT NOT NULL,
         verdict VARCHAR(20) NOT NULL,
+        explanation TEXT,
+        suggestion TEXT,
         created_at TIMESTAMP DEFAULT NOW()
     )
     """)
+    # Migration for existing tables
+    cursor.execute("SELECT column_name FROM information_schema.columns WHERE table_name='moderations'")
+    columns = [row[0] for row in cursor.fetchall()]
+    if 'explanation' not in columns:
+        cursor.execute("ALTER TABLE moderations ADD COLUMN explanation TEXT")
+    if 'suggestion' not in columns:
+        cursor.execute("ALTER TABLE moderations ADD COLUMN suggestion TEXT")
     conn.commit()
     cursor.close()
     conn.close()
