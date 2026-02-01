@@ -89,8 +89,3 @@ npm run dev
 ModernGuard uses a **Dual-AI Verification** architecture:
 - **Phase 1 (Filtering)**: Perspective API provides high-speed, objective metrics.
 - **Phase 2 (Content Enhancement)**: Gemini 1.5 Flash provides subjective reasoning and generative rephrasing, ensuring the modernized content retains the original intent while stripping the toxicity.
-
----
-
-## 📄 License
-MIT License - Developed for AI Content Modernization and Safety.
