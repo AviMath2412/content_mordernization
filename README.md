@@ -1,4 +1,4 @@
-# 🛡️ AI Content Modernization Dashboard
+# AI Content Modernization Dashboard
 
 ModernGuard is a professional-grade safety platform designed to analyze, explain, and modernize digital content. By combining the speed of **Perspective API** with the intelligence of **Google Gemini AI**, it provides a comprehensive workflow for maintaining brand safety and professional standards.
 
