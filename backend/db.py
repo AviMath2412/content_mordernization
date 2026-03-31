@@ -14,8 +14,16 @@ def init_db():
     conn = get_db_connection()
     cursor = conn.cursor()
     cursor.execute("""
+    CREATE TABLE IF NOT EXISTS users(
+        id VARCHAR(255) PRIMARY KEY,
+        email VARCHAR(255),
+        created_at TIMESTAMP DEFAULT NOW()
+    )
+    """)
+    cursor.execute("""
     CREATE TABLE IF NOT EXISTS moderations(
         id SERIAL PRIMARY KEY,
+        user_id VARCHAR(255) REFERENCES users(id),
         text TEXT NOT NULL,
         toxicity_score FLOAT NOT NULL,
         verdict VARCHAR(20) NOT NULL,
@@ -31,6 +39,8 @@ def init_db():
         cursor.execute("ALTER TABLE moderations ADD COLUMN explanation TEXT")
     if 'suggestion' not in columns:
         cursor.execute("ALTER TABLE moderations ADD COLUMN suggestion TEXT")
+    if 'user_id' not in columns:
+        cursor.execute("ALTER TABLE moderations ADD COLUMN user_id VARCHAR(255) REFERENCES users(id)")
     conn.commit()
     cursor.close()
     conn.close()

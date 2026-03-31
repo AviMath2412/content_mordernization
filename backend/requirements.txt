@@ -3,4 +3,6 @@ flask-cors
 python-dotenv
 psycopg2-binary
 requests
-google-generativeai
+google-genai
+flask-limiter
+Flask-Caching
